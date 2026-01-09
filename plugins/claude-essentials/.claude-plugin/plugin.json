@@ -1,0 +1,11 @@
+{
+  "name": "claude-essentials",
+  "version": "1.0.0",
+  "description": "Essential agents and skills for Claude Code",
+  "author": {
+    "name": "feelingover"
+  },
+  "repository": "https://github.com/feelingover/claude-plugins",
+  "license": "MIT",
+  "keywords": ["agents", "skills", "review", "documentation", "testing"]
+}
