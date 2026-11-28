@@ -18,6 +18,7 @@ Claude Code用の便利なエージェントとスキルのコレクション。
 | スキル | 説明 |
 |--------|------|
 | **twelve-factor-review** | Laravel/PHPコードのTwelve-Factor App準拠レビュー |
+| **merge-readiness** | 観点別サブエージェントでPRを並列レビューし、指摘をPRコメントのチェックリストにして解決・マージ可否判定まで行う |
 
 ## インストール方法
 
@@ -44,6 +45,7 @@ Claude Code用の便利なエージェントとスキルのコレクション。
 
 ```bash
 /twelve-factor-review
+/merge-readiness 123   # PR番号を省略すると現在のブランチのPRが対象です
 ```
 
 ## ライセンス

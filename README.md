@@ -16,7 +16,7 @@ Claude Code用のエージェントとスキルを配布するMarketplaceリポ�
 
 ### claude-essentials
 
-開発支援に役立つ6つのエージェントと1つのスキルを含むコレクション。
+開発支援に役立つ6つのエージェントと2つのスキルを含むコレクション。
 
 **エージェント:**
 
@@ -34,6 +34,7 @@ Claude Code用のエージェントとスキルを配布するMarketplaceリポ�
 | スキル | 説明 |
 |--------|------|
 | twelve-factor-review | Laravel/PHPコードのTwelve-Factor App準拠レビュー |
+| merge-readiness | PRを多観点で並列レビューし、PRコメントのチェックリストで指摘の解決状況を可視化してマージ可否を判定 |
 
 ## 使い方
 
@@ -50,6 +51,7 @@ Claude Code用のエージェントとスキルを配布するMarketplaceリポ�
 
 ```bash
 /twelve-factor-review
+/merge-readiness 123
 ```
 
 ## ディレクトリ構成

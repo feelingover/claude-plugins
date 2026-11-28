@@ -11,7 +11,7 @@
     {
       "name": "claude-essentials",
       "source": "./plugins/claude-essentials",
-      "description": "6つのエージェントとTwelve-Factor Reviewスキルを含むコレクション",
+      "description": "6つのエージェントとTwelve-Factor Review・Merge Readinessスキルを含むコレクション",
       "category": "Development",
       "tags": ["agents", "skills", "review", "documentation"]
     }
