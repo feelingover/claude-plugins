@@ -44,16 +44,33 @@ git worktree add --detach "<一時ディレクトリ>/pr-<PR>" origin/<head>
 git push origin HEAD:refs/heads/<head>
 ```
 
-- リモートが進んでいて拒否されたら、`git fetch` して `git merge --no-edit origin/<head>` で取り込み、テストを通してから push し直す。コンフリクトの正しい解決が明らかでなければ `git merge --abort` して残件にする
+- リモートが進んでいて拒否されたら、`git fetch` して `git merge --no-edit origin/<head>` で取り込み、テストを通してから push し直す。コンフリクトの正しい解決が明らかでなければ `git merge --abort` して残件にする。取り込んだ変更は未レビューなので、レビュー済み SHA は動かさず、Step 5 で自分の修正と一緒にレビューする
 - ネットワークエラーなら間隔を空けて最大4回まで再試行する
 - 403 など権限による拒否は再試行も迂回もしない。別のブランチや別の PR に逃がさず、残件として報告する
+
+## head が進んだとき
+
+最新の head がレビュー済み SHA と一致しないときに、未レビューの分だけをレビューする手順。
+
+```bash
+git fetch origin "+refs/heads/<base>:refs/remotes/origin/<base>"
+git fetch origin "+refs/heads/<head>:refs/remotes/origin/<head>"
+git merge --ff-only origin/<head>     # 作業ツリーを最新の head に合わせる
+git merge-base --is-ancestor <レビュー済みSHA> HEAD && echo 追加分だけ || echo 全体
+```
+
+- fork の PR は、head の代わりに `git fetch origin refs/pull/<PR>/head` を使い、`git merge --ff-only FETCH_HEAD` で合わせる
+- `--ff-only` が失敗したら、手元のコミットは消さず、「作業ツリーの準備」の要領で最新の head から新しい worktree を作って続ける。未push の修正が手元に残るなら、注意点に書く
+- 「追加分だけ」なら、Step 1 と同じ観点で `git diff <レビュー済みSHA>..HEAD` をレビューする（`perspectives.md` の「再レビューの指示」を使う）
+- 「全体」（force push で履歴が書き換わった、レビュー済み SHA が不明・手元に無い）なら、Step 1 からレビューし直す
+- どちらも、始める前に控えた `git rev-parse HEAD` を、終わったらレビュー済み SHA にする
 
 ## PR の状態
 
 ```bash
 gh api "repos/{owner}/{repo}/pulls/<PR>" --jq '{state, merged, draft, mergeable, mergeable_state, head_sha: .head.sha}'
 
-# CI（Checks と、旧来の commit status の両方を見る）
+# CI（Checks と、旧来の commit status の両方を見る）。<head_sha> は上で取った値を使う
 gh api "repos/{owner}/{repo}/commits/<head_sha>/check-runs?per_page=100" --paginate \
   --jq '.check_runs[] | [.name, .status, .conclusion, .details_url] | @tsv'
 gh api "repos/{owner}/{repo}/commits/<head_sha>/status" --jq '{total_count, state, statuses: [.statuses[] | {context, state}]}'
