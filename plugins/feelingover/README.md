@@ -7,7 +7,7 @@ Claude Code用の個人スキル集。
 | スキル | 説明 |
 |--------|------|
 | **twelve-factor-review** | Laravel/PHPコードのTwelve-Factor App準拠レビュー |
-| **merge-readiness** | 観点別サブエージェントでPRを並列レビューし、指摘をPRコメントのチェックリストにして解決・マージ可否判定まで行う |
+| **merge-readiness** | 観点別サブエージェントでPRを並列レビューし、指摘の修正・push・再レビュー・マージ可否判定まで自律的に行う（クラウド環境対応） |
 
 ## インストール方法
 
@@ -26,7 +26,12 @@ Claude Code用の個人スキル集。
 ```bash
 /feelingover:twelve-factor-review
 /feelingover:merge-readiness 123   # PR番号を省略すると現在のブランチのPRが対象です
+/feelingover:merge-readiness 123 --review-only   # コードを変更せず、指摘と判定だけ
 ```
+
+## 2.1.0 での変更
+
+`merge-readiness` が、対応方針とコミット・push の確認で止まらなくなりました。起動すると、PR の head ブランチへ修正を push するところまで進みます。仕様の判断や戻しにくい変更など、人にしか決められない指摘だけを「🙋 要判断」として最後にまとめて報告します。マージはこれまで通り行いません。
 
 ## 2.0.0 での変更
 
