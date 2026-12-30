@@ -36,7 +36,14 @@ Claude Code用の個人スキル集。
 
 ```bash
 /plugin marketplace update feelingover-plugins
-/plugin update feelingover@feelingover-plugins
+/plugin install feelingover@feelingover-plugins
+```
+
+プロジェクトスコープやローカルスコープに入れていた場合は、旧名のプラグインが残ることがあります。そのプロジェクトのディレクトリで、シェルから次を実行してください（ローカルスコープなら `project` を `local` に読み替え）。
+
+```bash
+claude plugin install feelingover@feelingover-plugins --scope project
+claude plugin uninstall claude-essentials@feelingover-plugins --scope project
 ```
 
 ### 削除したエージェント
