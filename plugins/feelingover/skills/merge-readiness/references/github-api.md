@@ -34,9 +34,10 @@ git worktree add --detach "<一時ディレクトリ>/pr-<PR>" origin/<head>
 
 - fork の PR は `git fetch origin refs/pull/<PR>/head` のあと、`git worktree add --detach "<一時ディレクトリ>/pr-<PR>" FETCH_HEAD` で読むだけにする
 - `--ff-only` が失敗したら、ローカルに未push の別コミットがある。消さずに worktree の方で作業する
+- worktree のパスがすでに使われていたら、未push の修正が残っているかもしれないので消さず、`pr-<PR>-2` のように空いているパスで作る
 - 終わったら `git rev-parse HEAD` が概要の `head_sha` と一致することを確かめる
 - 差分は `git diff origin/<base>...HEAD` で取る。`no merge base` と出たら shallow clone なので `git fetch --unshallow origin` してからやり直す
-- 作った worktree は、push が済んだら `git worktree remove` で片付ける
+- 作った worktree は Step 6 でも使うので、CI 待ちの暫定ではない最終の判定を出してから `git worktree remove` で片付ける。未push のコミットが残っていれば消さずに残し（消すとたどれなくなる）、その場所を最終報告に書く
 
 ## push
 
@@ -44,16 +45,34 @@ git worktree add --detach "<一時ディレクトリ>/pr-<PR>" origin/<head>
 git push origin HEAD:refs/heads/<head>
 ```
 
-- リモートが進んでいて拒否されたら、`git fetch` して `git merge --no-edit origin/<head>` で取り込み、テストを通してから push し直す。コンフリクトの正しい解決が明らかでなければ `git merge --abort` して残件にする
+- リモートが進んでいて拒否されたら、`git fetch` して `git merge --no-edit origin/<head>` で取り込み、テストを通してから push し直す。コンフリクトの正しい解決が明らかでなければ `git merge --abort` して残件にする。取り込んだ変更は未レビューなので、レビュー済み SHA は動かさず、Step 5 で自分の修正と一緒にレビューする
 - ネットワークエラーなら間隔を空けて最大4回まで再試行する
 - 403 など権限による拒否は再試行も迂回もしない。別のブランチや別の PR に逃がさず、残件として報告する
+
+## head が進んだとき
+
+最新の head がレビュー済み SHA と一致しないときに、未レビューの分だけをレビューする手順。始める前に、この PR 用の作業ツリー（head ブランチを開いているツリーか、PR 用に作った worktree）にいることを確かめる。違うツリーにいるか worktree が無ければ、下のコマンドは実行せず「作業ツリーの準備」からやり直す（無関係なブランチに PR の head を取り込まないため）。
+
+```bash
+git fetch origin "+refs/heads/<base>:refs/remotes/origin/<base>"
+git fetch origin "+refs/heads/<head>:refs/remotes/origin/<head>"
+# 先に、取得した最新 head で範囲を決める（手元の HEAD で見ると、force push されていても古いコミットのまま判定してしまう）
+git merge-base --is-ancestor <レビュー済みSHA> origin/<head> && echo 追加分だけ || echo 全体
+git merge --ff-only origin/<head>     # 作業ツリーを最新の head に合わせる
+git rev-parse HEAD origin/<head>      # 2つが一致してからレビューを始める
+```
+
+- fork の PR は `git fetch origin refs/pull/<PR>/head` で取得し、`origin/<head>` を `FETCH_HEAD` に読み替える
+- `--ff-only` が失敗したとき、または成功しても HEAD が `origin/<head>` と一致しないとき（head が巻き戻された、手元に未push のコミットがある）は、手元のコミットは消さず、「作業ツリーの準備」の要領で最新の head から新しい worktree を作って続ける。未push の修正が手元に残るなら、注意点に書く
+- 「追加分だけ」なら、`perspectives.md` の「再レビューの指示」に従って増えた差分をレビューする
+- 「全体」（force push で履歴が書き換わった、レビュー済み SHA が不明・手元に無い）なら、Step 1 からレビューし直す。書き換えで修正が消えていることがあるので、「修正済み」の指摘は前回のチェックを引き継がず、今のコードで確かめる
 
 ## PR の状態
 
 ```bash
 gh api "repos/{owner}/{repo}/pulls/<PR>" --jq '{state, merged, draft, mergeable, mergeable_state, head_sha: .head.sha}'
 
-# CI（Checks と、旧来の commit status の両方を見る）
+# CI（Checks と、旧来の commit status の両方を見る）。<head_sha> は上で取った値を使う
 gh api "repos/{owner}/{repo}/commits/<head_sha>/check-runs?per_page=100" --paginate \
   --jq '.check_runs[] | [.name, .status, .conclusion, .details_url] | @tsv'
 gh api "repos/{owner}/{repo}/commits/<head_sha>/status" --jq '{total_count, state, statuses: [.statuses[] | {context, state}]}'
