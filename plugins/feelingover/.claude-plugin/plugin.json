@@ -1,7 +1,7 @@
 {
   "name": "feelingover",
-  "version": "2.0.0",
-  "description": "LaravelのTwelve-Factorレビューと、PRのマージ可否判定を行うスキル集",
+  "version": "2.1.0",
+  "description": "LaravelのTwelve-Factorレビューと、PRのレビュー・修正・マージ可否判定を行うスキル集",
   "author": {
     "name": "feelingover"
   },

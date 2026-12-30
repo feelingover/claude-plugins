@@ -21,7 +21,7 @@ Claude Code用のスキルを配布するMarketplaceリポジトリ。
 | スキル | 説明 |
 |--------|------|
 | twelve-factor-review | Laravel/PHPコードのTwelve-Factor App準拠レビュー |
-| merge-readiness | PRを多観点で並列レビューし、PRコメントのチェックリストで指摘の解決状況を可視化してマージ可否を判定 |
+| merge-readiness | PRを多観点で並列レビューし、指摘の修正・pushからマージ可否判定まで自律的に実行。進み具合はPRコメントのチェックリストで可視化 |
 
 ## 使い方
 
