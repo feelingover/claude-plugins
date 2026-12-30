@@ -36,7 +36,7 @@ git worktree add --detach "<一時ディレクトリ>/pr-<PR>" origin/<head>
 - `--ff-only` が失敗したら、ローカルに未push の別コミットがある。消さずに worktree の方で作業する
 - 終わったら `git rev-parse HEAD` が概要の `head_sha` と一致することを確かめる
 - 差分は `git diff origin/<base>...HEAD` で取る。`no merge base` と出たら shallow clone なので `git fetch --unshallow origin` してからやり直す
-- 作った worktree は、push が済んだら `git worktree remove` で片付ける
+- 作った worktree は Step 6 でも使うので、CI 待ちの暫定ではない最終の判定を出してから `git worktree remove` で片付ける
 
 ## push
 
@@ -50,7 +50,7 @@ git push origin HEAD:refs/heads/<head>
 
 ## head が進んだとき
 
-最新の head がレビュー済み SHA と一致しないときに、未レビューの分だけをレビューする手順。
+最新の head がレビュー済み SHA と一致しないときに、未レビューの分だけをレビューする手順。始める前に、この PR 用の作業ツリー（head ブランチを開いているツリーか、PR 用に作った worktree）にいることを確かめる。違うツリーにいるか worktree が無ければ、下のコマンドは実行せず「作業ツリーの準備」からやり直す（無関係なブランチに PR の head を取り込まないため）。
 
 ```bash
 git fetch origin "+refs/heads/<base>:refs/remotes/origin/<base>"
