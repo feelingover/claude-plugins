@@ -32,7 +32,12 @@ Claude Code用の個人スキル集。
 
 ### プラグイン名
 
-`claude-essentials` から `feelingover` に変わりました。マーケットプレイスを更新すると、インストール済みの環境は新しい名前に自動で移行します。
+`claude-essentials` から `feelingover` に変わりました。インストール済みの環境では、次を実行すると新しい名前に移行します。
+
+```bash
+/plugin marketplace update feelingover-plugins
+/plugin update feelingover@feelingover-plugins
+```
 
 ### 削除したエージェント
 
