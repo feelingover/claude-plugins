@@ -1,6 +1,6 @@
-# Claude Essentials Plugin
+# feelingover プラグイン
 
-Claude Code用の便利なスキルのコレクション。
+Claude Code用の個人スキル集。
 
 ## 含まれるスキル
 
@@ -16,7 +16,7 @@ Claude Code用の便利なスキルのコレクション。
 /plugin marketplace add feelingover/claude-plugins
 
 # プラグインをインストール
-/plugin install claude-essentials
+/plugin install feelingover@feelingover-plugins
 ```
 
 ## 使い方
@@ -24,11 +24,17 @@ Claude Code用の便利なスキルのコレクション。
 スラッシュコマンドで呼び出すか、「12-Factorレビューして」「マージして良いか判断して」のように依頼します：
 
 ```bash
-/twelve-factor-review
-/merge-readiness 123   # PR番号を省略すると現在のブランチのPRが対象です
+/feelingover:twelve-factor-review
+/feelingover:merge-readiness 123   # PR番号を省略すると現在のブランチのPRが対象です
 ```
 
-## 2.0.0 で削除したエージェント
+## 2.0.0 での変更
+
+### プラグイン名
+
+`claude-essentials` から `feelingover` に変わりました。マーケットプレイスを更新すると、インストール済みの環境は新しい名前に自動で移行します。
+
+### 削除したエージェント
 
 Claude Code 本体の機能で足りるようになったため、6つのエージェントを削除しました。代わりに次を使ってください。
 

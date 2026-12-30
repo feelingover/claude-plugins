@@ -9,14 +9,14 @@ Claude Code用のスキルを配布するMarketplaceリポジトリ。
 /plugin marketplace add feelingover/claude-plugins
 
 # プラグインをインストール
-/plugin install claude-essentials
+/plugin install feelingover@feelingover-plugins
 ```
 
 ## 含まれるプラグイン
 
-### claude-essentials
+### feelingover
 
-開発支援に役立つ2つのスキルを含むコレクション。
+個人用のスキル集。
 
 | スキル | 説明 |
 |--------|------|
@@ -28,8 +28,8 @@ Claude Code用のスキルを配布するMarketplaceリポジトリ。
 スラッシュコマンドで呼び出すか、「12-Factorレビューして」「マージして良いか判断して」のように依頼します：
 
 ```bash
-/twelve-factor-review
-/merge-readiness 123
+/feelingover:twelve-factor-review
+/feelingover:merge-readiness 123
 ```
 
 ## ディレクトリ構成
@@ -39,7 +39,7 @@ claude-plugins/
 ├── .claude-plugin/
 │   └── marketplace.json      # マーケットプレイス定義
 ├── plugins/
-│   └── claude-essentials/    # プラグイン本体
+│   └── feelingover/          # プラグイン本体
 │       ├── .claude-plugin/
 │       │   └── plugin.json
 │       ├── skills/           # スキル
