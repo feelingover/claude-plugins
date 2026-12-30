@@ -36,7 +36,7 @@ git worktree add --detach "<一時ディレクトリ>/pr-<PR>" origin/<head>
 - `--ff-only` が失敗したら、ローカルに未push の別コミットがある。消さずに worktree の方で作業する
 - 終わったら `git rev-parse HEAD` が概要の `head_sha` と一致することを確かめる
 - 差分は `git diff origin/<base>...HEAD` で取る。`no merge base` と出たら shallow clone なので `git fetch --unshallow origin` してからやり直す
-- 作った worktree は Step 6 でも使うので、CI 待ちの暫定ではない最終の判定を出してから `git worktree remove` で片付ける
+- 作った worktree は Step 6 でも使うので、CI 待ちの暫定ではない最終の判定を出してから `git worktree remove` で片付ける。未push のコミットが残っていれば消さずに残し（消すとたどれなくなる）、その場所を最終報告に書く
 
 ## push
 
