@@ -36,14 +36,14 @@ $path = storage_path();
 // ❌ Missing extension requirements
 {
     "require": {
-        "php": "^8.1"
+        "php": "^8.3"
     }
 }
 
 // ✅ Declare required extensions
 {
     "require": {
-        "php": "^8.1",
+        "php": "^8.3",
         "ext-pdo": "*",
         "ext-redis": "*",
         "ext-json": "*"
@@ -58,7 +58,7 @@ $path = storage_path();
 **Principle**: Store config in the environment
 
 ### Check Items
-- [ ] All environment-specific values use `env()` function
+- [ ] Environment-specific values come from env vars, read through `config()`
 - [ ] No hardcoded credentials, API keys, or URLs in code
 - [ ] `.env.example` documents all required variables
 - [ ] Config files use `env()` with sensible defaults
@@ -94,7 +94,7 @@ $debug = config('app.debug');
 
 ### Check Items
 - [ ] Database connections configured via env vars (`DB_HOST`, `DB_DATABASE`, etc.)
-- [ ] Cache driver configurable (`CACHE_DRIVER`)
+- [ ] Cache store configurable (`CACHE_STORE`; `CACHE_DRIVER` on Laravel 10 and earlier)
 - [ ] Queue connection configurable (`QUEUE_CONNECTION`)
 - [ ] Mail service configurable (`MAIL_MAILER`)
 - [ ] No hardcoded service endpoints
@@ -120,8 +120,8 @@ Redis::set('key', 'value');
 ### Check Items
 - [ ] Build artifacts not in source control (`/public/build/`, compiled assets)
 - [ ] `composer install --no-dev` for production
-- [ ] `php artisan config:cache` in deployment
-- [ ] `php artisan route:cache` in deployment
+- [ ] `php artisan optimize` in deployment (caches config, events, routes, and views)
+- [ ] Queue workers restarted after each release (`php artisan queue:restart`)
 - [ ] No runtime compilation of views in production
 
 ### Deployment Script Example
@@ -129,10 +129,11 @@ Redis::set('key', 'value');
 # ✅ Proper deployment separation
 composer install --no-dev --optimize-autoloader
 npm ci && npm run build
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+
+# Release/run stage: needs the target environment's config
+php artisan optimize
 php artisan migrate --force
+php artisan queue:restart
 ```
 
 ---
@@ -143,7 +144,7 @@ php artisan migrate --force
 
 ### Check Items
 - [ ] Session driver is NOT `file` in production (`SESSION_DRIVER=redis|database|memcached`)
-- [ ] Cache driver is NOT `file` for multi-server (`CACHE_DRIVER=redis|memcached`)
+- [ ] Cache driver is NOT `file` for multi-server (`CACHE_STORE=redis|memcached|database`)
 - [ ] No local filesystem for user uploads (use S3, etc.)
 - [ ] No sticky sessions required
 - [ ] No in-memory state between requests
@@ -173,12 +174,12 @@ class Counter {
 **Principle**: Export services via port binding
 
 ### Check Items
-- [ ] App is self-contained (doesn't require Apache/Nginx to run)
-- [ ] Can run via `php artisan serve`
-- [ ] Health check endpoint available
+- [ ] The deployed unit (e.g. container image) includes its web server and exposes a port
+- [ ] Listening port configurable from the environment
+- [ ] Health check endpoint available (`/up` by default since Laravel 11)
 
 ### Notes
-Laravel inherently supports this via `artisan serve`. For production, use PHP-FPM with Nginx/Apache as a reverse proxy.
+`php artisan serve` is a development server; do not accept it as the production answer. Nginx + PHP-FPM in the image, FrankenPHP, or Laravel Octane all satisfy this factor.
 
 ---
 
@@ -217,13 +218,13 @@ public function processReport(Request $request)
 
 ### Check Items
 - [ ] Fast application boot time
-- [ ] Queue workers handle `SIGTERM` gracefully (`--timeout` option)
+- [ ] Queue workers finish the current job on `SIGTERM`: `pcntl` is installed, and the orchestrator's grace period is longer than the longest job
 - [ ] Database transactions are short-lived
 - [ ] No long-running locks on startup
 
 ### Queue Worker Config
 ```bash
-# ✅ Graceful shutdown with timeout
+# --timeout kills a stuck job; keep it shorter than the connection's retry_after
 php artisan queue:work --timeout=60 --tries=3
 ```
 
@@ -292,7 +293,7 @@ Log::info('Processing user', ['user_id' => $userId]);
     'stderr' => [
         'driver' => 'monolog',
         'handler' => StreamHandler::class,
-        'with' => [
+        'handler_with' => [
             'stream' => 'php://stderr',
         ],
         'formatter' => JsonFormatter::class, // Structured logs

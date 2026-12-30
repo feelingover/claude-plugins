@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "feelingover-plugins",
   "version": "1.0.0",
-  "description": "Claude Codeのためのエージェントとスキルのコレクション",
+  "description": "Claude Codeのためのスキルのコレクション",
   "owner": {
     "name": "feelingover",
     "email": "feelingover@users.noreply.github.com"
@@ -11,9 +11,9 @@
     {
       "name": "claude-essentials",
       "source": "./plugins/claude-essentials",
-      "description": "6つのエージェントとTwelve-Factor Review・Merge Readinessスキルを含むコレクション",
+      "description": "LaravelのTwelve-Factorレビューと、PRのマージ可否判定を行うスキル集",
       "category": "Development",
-      "tags": ["agents", "skills", "review", "documentation"]
+      "tags": ["skills", "review", "laravel", "pull-request"]
     }
   ]
 }

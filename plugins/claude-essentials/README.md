@@ -1,17 +1,6 @@
 # Claude Essentials Plugin
 
-Claude Code用の便利なエージェントとスキルのコレクション。
-
-## 含まれるエージェント
-
-| エージェント | 説明 |
-|-------------|------|
-| **documentation-expert** | ドキュメント作成・レビュー・改善を行うスペシャリスト |
-| **bug-hunter-test-engineer** | バグ発見に特化したテストケース作成のエキスパート |
-| **code-security-reviewer** | セキュリティ・パフォーマンス・保守性に焦点を当てたコードレビュー |
-| **log-investigator** | ログ分析とデバッグ調査のスペシャリスト |
-| **tech-docs-researcher** | 最新技術ドキュメントの調査・収集 |
-| **ux-interface-designer** | シンプルで使いやすいUI/UXデザインのエキスパート |
+Claude Code用の便利なスキルのコレクション。
 
 ## 含まれるスキル
 
@@ -32,21 +21,25 @@ Claude Code用の便利なエージェントとスキルのコレクション。
 
 ## 使い方
 
-エージェントはClaude Codeが自動的に適切なタイミングで呼び出します。以下のようなリクエストで発動します：
-
-- 「このコードのドキュメントを作って」→ documentation-expert
-- 「テストケース作って」→ bug-hunter-test-engineer
-- 「セキュリティレビューして」→ code-security-reviewer
-- 「ログを調べて」→ log-investigator
-- 「Next.js 15の新機能を調べて」→ tech-docs-researcher
-- 「UIのレイアウトを考えて」→ ux-interface-designer
-
-スキルはスラッシュコマンドで呼び出せます：
+スラッシュコマンドで呼び出すか、「12-Factorレビューして」「マージして良いか判断して」のように依頼します：
 
 ```bash
 /twelve-factor-review
 /merge-readiness 123   # PR番号を省略すると現在のブランチのPRが対象です
 ```
+
+## 2.0.0 で削除したエージェント
+
+Claude Code 本体の機能で足りるようになったため、6つのエージェントを削除しました。代わりに次を使ってください。
+
+| 削除したエージェント | 代わりに使うもの |
+|-------------|------|
+| code-security-reviewer | `/code-review`、`/security-review`、`/simplify` |
+| bug-hunter-test-engineer | そのまま「テスト書いて」と依頼。動作確認は `/verify` |
+| documentation-expert | そのまま「ドキュメント書いて」と依頼 |
+| log-investigator | そのまま「ログを調べて」と依頼。ログが大量なら「サブエージェントで」と添える |
+| tech-docs-researcher | そのまま「調べて」と依頼。深く調べるなら `/deep-research` |
+| ux-interface-designer | `/design`、またはそのまま依頼 |
 
 ## ライセンス
 

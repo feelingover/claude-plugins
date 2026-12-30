@@ -1,24 +1,19 @@
 ---
 name: twelve-factor-review
-description: Review PHP/Laravel code for Twelve-Factor App compliance. Use when reviewing code architecture, configuration management, deployment readiness, or checking best practices for cloud-native applications. Trigger on requests like "12-Factor review", "check Twelve-Factor compliance", "review for cloud-native best practices", or when examining Laravel config, .env files, service connections, logging, or process management.
+description: Review a Laravel/PHP application against the Twelve-Factor App methodology and report compliance per factor. Use when the user asks for a "12-Factor review", "Twelve-Factor準拠チェック", or a cloud-native / deployment-readiness review of a Laravel app.
 ---
 
 # Twelve-Factor App Review for Laravel
 
 Review Laravel/PHP code against the Twelve-Factor App methodology for building cloud-native, scalable applications.
 
-## Quick Start
-
-1. Identify target files/directories to review
-2. Check each applicable factor from the 12 principles
-3. Report findings with severity levels and actionable fixes
-
 ## Review Workflow
 
 ### Step 1: Gather Context
 
 Read the target files and identify which factors apply:
-- Config files: `.env`, `config/*.php` → Factors III, IV, X
+- Config files: `.env.example`, `config/*.php` → Factors III, IV, X
+  - Do not read `.env` itself; it holds real secrets. Check only that it is git-ignored and untracked (`git ls-files .env`)
 - Dependencies: `composer.json`, `composer.lock` → Factor II
 - Application code → Factors VI, XI, XII
 - Docker/deployment files → Factors V, VII, VIII, IX
@@ -52,13 +47,9 @@ Format findings as:
 | IV | Backing Services | Database/cache/queue as env config |
 | V | Build, Release, Run | Separate build artifacts |
 | VI | Processes | Stateless, session in Redis/DB |
-| VII | Port Binding | Self-contained via artisan serve |
+| VII | Port Binding | Self-contained container exposing a port |
 | VIII | Concurrency | Queue workers, horizontal scaling |
 | IX | Disposability | Fast boot, graceful shutdown |
 | X | Dev/Prod Parity | Same services across environments |
 | XI | Logs | Log to stdout, use Log facade |
 | XII | Admin Processes | Artisan commands, migrations |
-
-## Detailed Checklist
-
-See [references/laravel-checklist.md](references/laravel-checklist.md) for comprehensive Laravel-specific checks per factor.

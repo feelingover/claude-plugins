@@ -20,7 +20,7 @@ PRをマージできる状態に持っていくスキル。レビューは観点
 ## Step 0: 対象 PR の特定
 
 1. `$ARGUMENTS` の数値を PR 番号とする。無ければ `gh pr view --json number` で現在のブランチの PR を使い、それも無ければ `gh pr list` を見せてユーザーに選んでもらう
-2. `gh pr view <PR> --json number,title,body,baseRefName,headRefName,files,url` で概要を取得する
+2. `gh pr view <PR> --json number,title,body,baseRefName,headRefName,isCrossRepository,files,url` で概要を取得する
 3. `TaskCreate` で Step 1〜6 のタスクを作り、各 Step の開始・完了時に `TaskUpdate` する
 
 ## Step 1: 観点別の並列レビュー
@@ -65,18 +65,22 @@ PRをマージできる状態に持っていくスキル。レビューは観点
 
 `git status` で修正が残っていれば、`AskUserQuestion` でコミット＆プッシュするか確認する。
 
-- する: 修正したファイルだけをステージングし（`git add -A` は使わない）、慣習的コミットメッセージでコミットして `git push origin HEAD` する。チェックリストの ✅ 修正済みにコミット SHA（先頭7桁）を追記する
+- する: 修正したファイルだけをステージングし（`git add -A` は使わない）、慣習的コミットメッセージでコミットして `git push origin HEAD` する（`isCrossRepository` が true の fork PR は、`gh pr checkout` が設定した push 先へ `git push` する）。チェックリストの ✅ 修正済みにコミット SHA（先頭7桁）を追記する
 - しない: ✅ 修正済み（未push）のまま残す
 
 ## Step 6: マージ可否判定と最終更新
 
-未チェック（`[ ]`）で残った指摘の重大度で判定する。
+`gh pr view <PR> --json isDraft,mergeable,reviewDecision,statusCheckRollup` で PR の最新状態を取り直し、未チェック（`[ ]`）で残った指摘の重大度と合わせて判定する。`mergeable` が `UNKNOWN` なら GitHub が計算中なので、少し待って1回だけ取り直す。
 
-| 判定 | 条件 |
+上から順に見て、最初に当てはまったものを判定とする。
+
+| 判定 | 条件（いずれか） |
 |------|------|
-| ✅ マージ OK | 未チェックが0件、または 🔵 のみ |
-| ⚠️ マージ要確認 | 🟡 が残っている、または修正が未push |
-| ❌ マージ NG | 🔴 が残っている |
+| ❌ マージ NG | 🔴 が残っている / CI が失敗している / コンフリクトしている（`CONFLICTING`） / 変更要求が出ている（`CHANGES_REQUESTED`） |
+| ⚠️ マージ要確認 | 🟡 が残っている / 修正が未push / CI が実行中 / 必須レビューが未承認（`REVIEW_REQUIRED`） / ドラフト / `mergeable` が `UNKNOWN` のまま |
+| ✅ マージ OK | 上記のどれにも当てはまらない（🔵 だけ残っていてもよい） |
+
+CI の完了は待たずに、その時点の状態で判定して注意点に書く。
 
 変更が docs・テスト・`.claude/` などコード以外だけなら、🔴 が残っていても本番リスクが無ければ ⚠️ に緩めてよい（理由を注意点に書く）。
 
