@@ -55,14 +55,16 @@ git push origin HEAD:refs/heads/<head>
 ```bash
 git fetch origin "+refs/heads/<base>:refs/remotes/origin/<base>"
 git fetch origin "+refs/heads/<head>:refs/remotes/origin/<head>"
+# 先に、取得した最新 head で範囲を決める（手元の HEAD で見ると、force push されていても古いコミットのまま判定してしまう）
+git merge-base --is-ancestor <レビュー済みSHA> origin/<head> && echo 追加分だけ || echo 全体
 git merge --ff-only origin/<head>     # 作業ツリーを最新の head に合わせる
-git merge-base --is-ancestor <レビュー済みSHA> HEAD && echo 追加分だけ || echo 全体
+git rev-parse HEAD origin/<head>      # 2つが一致してからレビューを始める
 ```
 
-- fork の PR は、head の代わりに `git fetch origin refs/pull/<PR>/head` を使い、`git merge --ff-only FETCH_HEAD` で合わせる
+- fork の PR は `git fetch origin refs/pull/<PR>/head` で取得し、`origin/<head>` を `FETCH_HEAD` に読み替える
 - `--ff-only` が失敗したら、手元のコミットは消さず、「作業ツリーの準備」の要領で最新の head から新しい worktree を作って続ける。未push の修正が手元に残るなら、注意点に書く
 - 「追加分だけ」なら、Step 1 と同じ観点で `git diff <レビュー済みSHA>..HEAD` をレビューする（`perspectives.md` の「再レビューの指示」を使う）
-- 「全体」（force push で履歴が書き換わった、レビュー済み SHA が不明・手元に無い）なら、Step 1 からレビューし直す
+- 「全体」（force push で履歴が書き換わった、レビュー済み SHA が不明・手元に無い）なら、Step 1 からレビューし直す。書き換えで修正が消えていることがあるので、「修正済み」の指摘は前回のチェックを引き継がず、今のコードで確かめる
 - どちらも、始める前に控えた `git rev-parse HEAD` を、終わったらレビュー済み SHA にする
 
 ## PR の状態
