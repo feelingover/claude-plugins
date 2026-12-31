@@ -1,11 +1,11 @@
 {
   "name": "feelingover",
-  "version": "2.1.1",
-  "description": "LaravelのTwelve-Factorレビューと、PRのレビュー・修正・マージ可否判定を行うスキル集",
+  "version": "2.2.0",
+  "description": "LaravelのTwelve-Factorレビューと、PRのレビュー・修正・マージ可否判定、メモリの棚卸しを行うスキル集",
   "author": {
     "name": "feelingover"
   },
   "repository": "https://github.com/feelingover/claude-plugins",
   "license": "MIT",
-  "keywords": ["skills", "review", "laravel", "pull-request"]
+  "keywords": ["skills", "review", "laravel", "pull-request", "memory"]
 }
