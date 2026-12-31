@@ -11,9 +11,9 @@
     {
       "name": "feelingover",
       "source": "./plugins/feelingover",
-      "description": "LaravelのTwelve-Factorレビューと、PRのレビュー・修正・マージ可否判定を行うスキル集",
+      "description": "LaravelのTwelve-Factorレビューと、PRのレビュー・修正・マージ可否判定、プロジェクトメモリの棚卸しを行うスキル集",
       "category": "Development",
-      "tags": ["skills", "review", "laravel", "pull-request"]
+      "tags": ["skills", "review", "laravel", "pull-request", "memory"]
     }
   ],
   "renames": {

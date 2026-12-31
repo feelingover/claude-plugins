@@ -8,6 +8,7 @@ Claude Code用の個人スキル集。
 |--------|------|
 | **twelve-factor-review** | Laravel/PHPコードのTwelve-Factor App準拠レビュー |
 | **merge-readiness** | 観点別サブエージェントでPRを並列レビューし、指摘の修正・push・再レビュー・マージ可否判定まで自律的に行う（クラウド環境対応） |
+| **memory-audit** | プロジェクトメモリを棚卸しし、恒久的な知識を `CLAUDE.md` に昇格させるドラフトPRを作る（手動起動のみ、クラウド環境対応） |
 
 ## インストール方法
 
@@ -21,13 +22,18 @@ Claude Code用の個人スキル集。
 
 ## 使い方
 
-スラッシュコマンドで呼び出すか、「12-Factorレビューして」「マージして良いか判断して」のように依頼します：
+スラッシュコマンドで呼び出すか、「12-Factorレビューして」「マージして良いか判断して」のように依頼します（`memory-audit` はスラッシュコマンドのみ）：
 
 ```bash
 /feelingover:twelve-factor-review
 /feelingover:merge-readiness 123   # PR番号を省略すると現在のブランチのPRが対象です
 /feelingover:merge-readiness 123 --review-only   # コードを変更せず、指摘と判定だけ
+/feelingover:memory-audit   # 対象リポジトリの中で実行します
 ```
+
+## 2.2.0 での変更
+
+`memory-audit` を追加しました。プロジェクトメモリの各項目を「昇格・残す・削除候補・要確認」に分類して表で報告し、昇格分だけを `CLAUDE.md` に反映するドラフトPRを作ります。クラウドのスレッドではプロジェクトのメモリ、CLIではローカルの自動メモリが対象です。メモリの編集・削除とマージは行いません。
 
 ## 2.1.1 での変更
 
