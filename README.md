@@ -22,7 +22,7 @@ Claude Code用のスキルを配布するMarketplaceリポジトリ。
 |--------|------|
 | twelve-factor-review | Laravel/PHPコードのTwelve-Factor App準拠レビュー |
 | merge-readiness | PRを多観点で並列レビューし、指摘の修正・pushからマージ可否判定まで自律的に実行。進み具合はPRコメントのチェックリストで可視化 |
-| memory-audit | プロジェクトメモリを棚卸しし、恒久的な知識を `CLAUDE.md` に昇格させるドラフトPRを作成（手動起動のみ） |
+| memory-audit | メモリを棚卸しし、恒久的な知識を `CLAUDE.md` に昇格させるドラフトPRを作成。CLIではプロジェクトへの引き継ぎ文も出力（手動起動のみ） |
 
 ## 使い方
 
