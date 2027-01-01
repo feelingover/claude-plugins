@@ -8,7 +8,7 @@ Claude Code用の個人スキル集。
 |--------|------|
 | **twelve-factor-review** | Laravel/PHPコードのTwelve-Factor App準拠レビュー |
 | **merge-readiness** | 観点別サブエージェントでPRを並列レビューし、指摘の修正・push・再レビュー・マージ可否判定まで自律的に行う（クラウド環境対応） |
-| **memory-audit** | メモリを棚卸しし、恒久的な知識を `CLAUDE.md` に昇格させるドラフトPRを作る。CLIではプロジェクトへの引き継ぎ文も出力（手動起動のみ、クラウド環境対応） |
+| **memory-audit** | メモリを棚卸しし、恒久的な知識を `CLAUDE.md` に昇格させるドラフトPRを作る。ローカルのセッションではプロジェクトへの引き継ぎ文も出力（手動起動のみ、クラウド環境対応） |
 
 ## インストール方法
 
@@ -30,6 +30,10 @@ Claude Code用の個人スキル集。
 /feelingover:merge-readiness 123 --review-only   # コードを変更せず、指摘と判定だけ
 /feelingover:memory-audit   # 対象リポジトリの中で実行します
 ```
+
+## 2.2.1 での変更
+
+`memory-audit` が、Claude Code の「cloud memory for local sessions」に対応しました。ローカルのセッションでは、ローカルのファイルか、アカウントに移ったメモリのどちらか1つを正本に決めて読みます。メモリを読めないときは、古いローカルのファイルで代用せず、「0件」と区別して報告します。
 
 ## 2.2.0 での変更
 

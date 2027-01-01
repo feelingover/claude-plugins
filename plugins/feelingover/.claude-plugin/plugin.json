@@ -1,6 +1,6 @@
 {
   "name": "feelingover",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "LaravelのTwelve-Factorレビューと、PRのレビュー・修正・マージ可否判定、メモリの棚卸しを行うスキル集",
   "author": {
     "name": "feelingover"
